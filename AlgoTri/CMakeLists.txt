@@ -14,6 +14,7 @@ add_executable(AlgoTri
     src/merge_sort.c
     src/data.c
     src/benchmark.c
+    src/display.c
 )
 
 target_include_directories(AlgoTri

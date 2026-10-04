@@ -251,7 +251,10 @@ Fonctionnalités principales
 
 F1 — Génération des données
     Le programme doit pouvoir générer automatiquement des tableaux d'entiers de différentes tailles.
-
+        configuration/génération des données
+        sélection des algorithmes
+        préparation des copies pour les tests
+        
 F2 — Implémentation des algorithmes
     Le programme doit intégrer 4 à 5 algorithmes de tri différents.
 
