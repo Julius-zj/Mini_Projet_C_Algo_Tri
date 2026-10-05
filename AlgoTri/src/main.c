@@ -15,6 +15,8 @@ int main(void)
 
     array = generate_random_array(10, -100, 100);
     display_array(array, 10);
+
+    free(array);
     
     return 0; 
 }

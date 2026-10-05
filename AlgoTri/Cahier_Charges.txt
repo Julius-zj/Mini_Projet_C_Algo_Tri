@@ -9,7 +9,7 @@ Mini-projet en langage C — Étude comparative des algorithmes de tri
 
 1.1. Intitulé
 
-Étude comparative des performances de plusieurs algorithmes de tri sur des données entières**
+Étude comparative des performances de plusieurs algorithmes de tri sur des données entières
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -254,7 +254,7 @@ F1 — Génération des données
         configuration/génération des données
         sélection des algorithmes
         préparation des copies pour les tests
-        
+
 F2 — Implémentation des algorithmes
     Le programme doit intégrer 4 à 5 algorithmes de tri différents.
 
