@@ -1,3 +1,0 @@
-D:/INFO/Mini_Projet_C/AlgoTri/build/CMakeFiles/AlgoTri.dir
-D:/INFO/Mini_Projet_C/AlgoTri/build/CMakeFiles/edit_cache.dir
-D:/INFO/Mini_Projet_C/AlgoTri/build/CMakeFiles/rebuild_cache.dir

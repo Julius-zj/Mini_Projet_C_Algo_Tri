@@ -9,14 +9,31 @@
 
 int main(void)
 {
+    size_t data_count;
+    size_t data_sizes[10];
+    int data_mins[10];
+    int data_maxs[10];
+
+    size_t algorithm_count;
+    size_t selected[5];
+
     srand((unsigned int)time(NULL));
 
-    int *array;
+    configure_program(&data_count,
+                      data_sizes,
+                      data_mins,
+                      data_maxs,
+                      &algorithm_count,
+                      selected);
 
-    array = generate_random_array(10, -100, 100);
-    display_array(array, 10);
+    process_all_datasets(data_count,
+                         data_sizes,
+                         data_mins,
+                         data_maxs,
+                         algorithm_count,
+                         selected);
 
-    free(array);
+    system("gnuplot gnuplot/plot.gp");
     
     return 0; 
 }
