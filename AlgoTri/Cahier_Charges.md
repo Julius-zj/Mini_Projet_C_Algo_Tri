@@ -79,7 +79,7 @@ La visualisation des résultats est réalisée avec **GNUPlot**.
 
 Le fonctionnement du programme est organisé selon le flux suivant :
 
-```text
+
                  CONFIGURATION
                       │
                       ▼
@@ -128,7 +128,7 @@ Le fonctionnement du programme est organisé selon le flux suivant :
                       │
                       ▼
                   ANALYSE
-```
+
 
 Pour un même jeu de données, chaque algorithme reçoit une **copie indépendante du même tableau initial**.
 
@@ -152,7 +152,7 @@ Pour chaque jeu de données, le programme demande :
 
 Exemple :
 
-```text
+
 Nombre de jeux de donnees : 3
 
 Dataset 1
@@ -166,7 +166,7 @@ Dataset 2
 Dataset 3
   Taille : 10000
   Plage  : [0, 50000]
-```
+
 
 Les valeurs saisies doivent être validées avant de poursuivre.
 
@@ -180,13 +180,13 @@ Le nombre maximal d'algorithmes disponibles est fixé à **5**.
 
 Les algorithmes sont identifiés par un numéro :
 
-```text
+
 1 - Bubble Sort
 2 - Selection Sort
 3 - Insertion Sort
 4 - Quick Sort
 5 - Merge Sort
-```
+
 
 Si l'utilisateur choisit moins de cinq algorithmes, il sélectionne individuellement les méthodes à utiliser.
 
@@ -196,7 +196,7 @@ Si l'utilisateur sélectionne les cinq algorithmes, la sélection individuelle n
 
 Exemple :
 
-```text
+
 Nombre d'algorithmes : 3
 
 Algorithmes disponibles :
@@ -210,7 +210,7 @@ Choix :
 1
 4
 5
-```
+
 
 Les algorithmes sélectionnés sont ensuite utilisés pour tous les jeux de données.
 
@@ -240,7 +240,6 @@ Pour garantir une comparaison équitable, les algorithmes sélectionnés doivent
 
 Le fonctionnement est le suivant :
 
-```text
                   Tableau initial
                         │
           ┌─────────────┼─────────────┐
@@ -253,7 +252,7 @@ Le fonctionnement est le suivant :
           │             │             │
           ▼             ▼             ▼
        Mesure         Mesure        Mesure
-```
+
 
 Le tableau initial n'est pas modifié directement.
 
@@ -309,15 +308,14 @@ Le programme doit mesurer le temps nécessaire à chaque algorithme pour trier u
 
 La mesure est effectuée avec la fonction standard C :
 
-```c
 clock()
-```
+
 
 Le résultat est converti en secondes :
 
-```text
+
 temps = (end - start) / CLOCKS_PER_SEC
-```
+
 
 Les résultats sont enregistrés avec une précision suffisante pour permettre leur exploitation graphique.
 
@@ -325,7 +323,6 @@ Les résultats sont enregistrés avec une précision suffisante pour permettre l
 
 Pour chaque algorithme :
 
-```text
 Copie du tableau
       ↓
 Début de la mesure
@@ -337,7 +334,7 @@ Fin de la mesure
 Calcul du temps
       ↓
 Libération de la copie
-```
+
 
 ## 10.2. Taille des données
 
@@ -345,13 +342,13 @@ L'étude doit privilégier des tailles suffisamment importantes pour rendre les 
 
 Exemples :
 
-```text
+
 1 000
 5 000
 10 000
 50 000
 100 000
-```
+
 
 Des tailles supérieures peuvent également être utilisées lorsque le temps d'exécution reste raisonnable.
 
@@ -363,29 +360,28 @@ Les algorithmes de complexité quadratique peuvent devenir très coûteux lorsqu
 
 Les résultats sont enregistrés dans :
 
-```text
+
 results/results.dat
-```
+
 
 Le fichier contient une ligne d'en-tête indiquant les algorithmes sélectionnés.
 
 Exemple avec cinq algorithmes :
 
-```text
+t
 # size Bubble Selection Insertion Quick Merge
 1000  ...
 5000  ...
 10000 ...
-```
+
 
 Exemple avec seulement trois algorithmes :
 
-```text
 # size Bubble Quick Merge
 1000  ...
 5000  ...
 10000 ...
-```
+
 
 Les colonnes sont donc générées dynamiquement en fonction de la sélection de l'utilisateur.
 
@@ -397,9 +393,9 @@ Chaque ligne correspond à un jeu de données.
 
 Le programme doit générer automatiquement :
 
-```text
+
 gnuplot/plot.gp
-```
+
 
 après la génération du fichier de résultats.
 
@@ -407,23 +403,23 @@ Le script doit être construit en fonction des algorithmes sélectionnés.
 
 Ainsi, si l'utilisateur sélectionne :
 
-```text
+
 Bubble
 Quick
 Merge
-```
+
 
 le script GNUPlot ne doit afficher que ces trois courbes.
 
 Le programme doit donc assurer la correspondance suivante :
 
-```text
+
 Algorithme sélectionné
         ↓
 Colonne correspondante dans results.dat
         ↓
 Courbe correspondante dans GNUPlot
-```
+
 
 ---
 
@@ -441,7 +437,7 @@ Le graphique doit contenir :
 
 Exemple conceptuel :
 
-```text
+
 Temps
   │
   │                         Bubble
@@ -453,7 +449,7 @@ Temps
   │
   └──────────────────────────── Taille
        1000   5000   10000
-```
+
 
 Le graphique doit être généré automatiquement à partir des résultats produits par le programme.
 
@@ -465,7 +461,7 @@ Le projet doit être organisé de manière modulaire.
 
 Structure actuelle :
 
-```text
+
 AlgoTri/
 │
 ├── include/
@@ -494,7 +490,7 @@ AlgoTri/
 ├── CMakeLists.txt
 │
 └── README.md
-```
+
 
 ## Responsabilités principales
 
@@ -502,7 +498,7 @@ AlgoTri/
 
 Orchestre l'exécution générale :
 
-```text
+
 Initialisation
     ↓
 Configuration
@@ -510,7 +506,7 @@ Configuration
 Benchmark
     ↓
 Génération du graphique
-```
+
 
 ### `display.c`
 
@@ -572,13 +568,13 @@ Les allocations dynamiques doivent être vérifiées.
 
 En cas d'échec :
 
-```text
+
 malloc() échoue
       ↓
 message d'erreur
       ↓
 arrêt propre de l'opération concernée
-```
+
 
 ## 15.3. Fichiers
 
@@ -594,13 +590,13 @@ Les tableaux utilisés pour les données sont alloués dynamiquement.
 
 Pour chaque allocation :
 
-```text
+
 malloc()
    ↓
 utilisation
    ↓
 free()
-```
+
 
 Les copies temporaires créées pour chaque algorithme doivent être libérées immédiatement après leur utilisation.
 
@@ -614,9 +610,9 @@ Le projet est développé en **langage C standard C11**.
 
 La compilation doit être effectuée avec des avertissements stricts :
 
-```text
+
 -Wall -Wextra -Werror
-```
+
 
 Le projet utilise **CMake** pour gérer la compilation.
 
@@ -708,7 +704,7 @@ Le projet sera considéré comme fonctionnel lorsque les conditions suivantes se
 
 Le fonctionnement complet peut être résumé ainsi :
 
-```text
+
                   PROGRAMME C
                        │
                        ▼
@@ -761,7 +757,6 @@ Le fonctionnement complet peut être résumé ainsi :
                        │
                        ▼
                    Conclusion
-```
 
 ---
 

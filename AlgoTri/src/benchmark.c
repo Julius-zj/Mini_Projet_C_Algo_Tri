@@ -8,7 +8,7 @@
 
 /*--------------------------------------------------------------------------*/
 
-void run_algorithm_tests(const int array[],
+int run_algorithm_tests(const int array[],
                          size_t size,
                          size_t algorithm_count,
                          const size_t selected[],
@@ -24,7 +24,7 @@ void run_algorithm_tests(const int array[],
         if (copy == NULL)
         {
             printf("Erreur : impossible de creer une copie.\n");
-            return;
+            return 0;
         }
 
         start = clock();
@@ -50,6 +50,10 @@ void run_algorithm_tests(const int array[],
             case 5:
                 merge_sort(copy, size);
                 break;
+            default:
+                free(copy);
+                printf("Erreur : algorithme invalide.\n");
+                return 0;
         }
 
         end = clock();
@@ -58,6 +62,8 @@ void run_algorithm_tests(const int array[],
 
         free(copy);
     }
+
+    return 1;
 }
 
 /*--------------------------------------------------------------------------*/
@@ -99,16 +105,23 @@ void write_results_header(FILE *file, size_t algorithm_count,
 /*--------------------------------------------------------------------------*/
 
 
-void save_results(FILE *file, size_t data_size,
+int save_results(FILE *file, size_t data_size,
                   size_t algorithm_count,
                   const double results[])
 {
-    fprintf(file, "%zu", data_size);
+    if (fprintf(file, "%zu", data_size) < 0)
+        return 0;
 
     for (size_t i = 0; i < algorithm_count; i++)
-        fprintf(file, " %.9f", results[i]);
+    {
+        if (fprintf(file, " %.9f", results[i]) < 0)
+            return 0;
+    }
 
-    fprintf(file, "\n");
+    if (fprintf(file, "\n") < 0)
+        return 0;
+
+    return 1;
 }
 
 /*--------------------------------------------------------------------------*/  
@@ -139,6 +152,7 @@ int process_dataset(FILE *file, size_t data_size,
     int *array;
     double results[5];
 
+
     array = generate_random_array(data_size, data_min, data_max);
 
     if (array == NULL)
@@ -147,16 +161,25 @@ int process_dataset(FILE *file, size_t data_size,
         return 0;
     }
 
-    run_algorithm_tests(array,
+    if(!run_algorithm_tests(array,
                         data_size,
                         algorithm_count,
                         selected,
-                        results);
+                        results))
+    {
+        free(array);
+        return 0;
+    }
 
-    save_results(file,
-                 data_size,
-                 algorithm_count,
-                 results);
+    if (!save_results(file,
+                  data_size,
+                  algorithm_count,
+                  results))
+    {
+        printf("Erreur : impossible d'enregistrer les resultats.\n");
+        free(array);
+        return 0;
+    }
 
     free(array);
 
@@ -165,7 +188,7 @@ int process_dataset(FILE *file, size_t data_size,
 
 /*--------------------------------------------------------------------------*/
 
-void process_all_datasets(size_t data_count, size_t data_sizes[],
+int process_all_datasets(size_t data_count, size_t data_sizes[],
                           int data_mins[],
                           int data_maxs[],
                           size_t algorithm_count,
@@ -176,32 +199,44 @@ void process_all_datasets(size_t data_count, size_t data_sizes[],
     file = open_results_file();
 
     if (file == NULL)
-        return;
+        return 0;
 
     write_results_header(file, algorithm_count, selected);
 
     for (size_t i = 0; i < data_count; i++)
     {
         if (!process_dataset(file,
-                             data_sizes[i],
-                             data_mins[i],
-                             data_maxs[i],
-                             algorithm_count,
-                             selected))
+                     data_sizes[i],
+                     data_mins[i],
+                     data_maxs[i],
+                     algorithm_count,
+                     selected))
         {
-            fclose(file);
-            return;
+            if (fclose(file) == EOF)
+                printf("Erreur : impossible de fermer results.dat correctement.\n");
+
+            return 0;
         }
     }
 
-    fclose(file);
+    if (fclose(file) == EOF)
+    {
+        printf("Erreur : impossible de finaliser l'ecriture de results.dat.\n");
+        return 0;
+    }
 
-    generate_gnuplot_script(algorithm_count, selected);
+    if (!generate_gnuplot_script(algorithm_count, selected))
+    {
+        printf("Erreur : la generation du script Gnuplot a echoue.\n");
+        return 0;
+    }
+
+    return 1;
 }
 
 /*--------------------------------------------------------------------------*/
 
-void generate_gnuplot_script(size_t algorithm_count,
+int generate_gnuplot_script(size_t algorithm_count,
                              const size_t selected[])
 {
     FILE *file;
@@ -211,7 +246,7 @@ void generate_gnuplot_script(size_t algorithm_count,
     if (file == NULL)
     {
         printf("Erreur : impossible de creer gnuplot/plot.gp.\n");
-        return;
+        return 0;
     }
 
     fprintf(file, "set title \"Comparaison des algorithmes de tri\"\n");
@@ -255,5 +290,18 @@ void generate_gnuplot_script(size_t algorithm_count,
 
     fprintf(file, "\n\npause -1\n");
 
-    fclose(file);
+    if (ferror(file))
+    {
+        printf("Erreur : impossible d'ecrire correctement le script Gnuplot.\n");
+        fclose(file);
+        return 0;
+    }
+
+    if (fclose(file) == EOF)
+    {
+        printf("Erreur : impossible de finaliser le script Gnuplot.\n");
+        return 0;
+    }
+
+    return 1;
 }

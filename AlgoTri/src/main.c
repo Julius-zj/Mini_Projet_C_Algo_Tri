@@ -26,12 +26,16 @@ int main(void)
                       &algorithm_count,
                       selected);
 
-    process_all_datasets(data_count,
-                         data_sizes,
-                         data_mins,
-                         data_maxs,
-                         algorithm_count,
-                         selected);
+    if (!process_all_datasets(data_count,
+                          data_sizes,
+                          data_mins,
+                          data_maxs,
+                          algorithm_count,
+                          selected))
+    {
+        printf("Erreur : le traitement des datasets a echoue.\n");
+        return 1;
+    }
 
     system("gnuplot gnuplot/plot.gp");
     

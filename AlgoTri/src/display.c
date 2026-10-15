@@ -7,12 +7,12 @@ size_t get_data_count(void)
 {
     size_t count;
 
-    printf("Nombre de jeux de donnees (1-10) : ");
+    printf("Nombre de jeux de donnees (3-10) : ");
 
     if (scanf("%zu", &count) != 1)
         return 0;
 
-    if (count < 1 || count > 10)
+    if (count < 3 || count > 10)
         return 0;
 
     return count;
@@ -92,7 +92,7 @@ size_t get_data_size(size_t data_number)
 
     while (1)
     {
-        printf("Taille du dataset %zu : ", data_number);
+        printf("Taille du dataset %zu (1000-1000000) : ", data_number);
 
         if (scanf("%zu", &size) != 1)
         {
@@ -102,9 +102,9 @@ size_t get_data_size(size_t data_number)
             continue;
         }
 
-        if (size == 0)
+        if (size < 1000 || size > 1000000)
         {
-            printf("Erreur : la taille doit etre superieure a 0.\n");
+            printf("Erreur : la taille doit etre comprise entre 1000 et 1000000.\n");
             continue;
         }
 
@@ -143,6 +143,12 @@ int get_data_range(int *min, int *max, size_t data_number)
         if (*min > *max)
         {
             printf("Erreur : le minimum doit etre inferieur ou egal au maximum.\n");
+            continue;
+        }
+        
+        if (*min < -1000000 || *max > 1000000)
+        {
+            printf("Erreur : les valeurs doivent etre comprises entre -1000000 et 1000000.\n");
             continue;
         }
 

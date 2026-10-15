@@ -8,6 +8,9 @@ int *generate_random_array(size_t size, int min, int max)
 {
     int *array;
 
+    if (size == 0 || size > (size_t)-1 / sizeof(int))
+        return NULL;
+
     array = malloc(size * sizeof(int));
     if(array == NULL)
         return NULL;
