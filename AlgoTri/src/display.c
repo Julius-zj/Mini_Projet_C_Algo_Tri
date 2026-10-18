@@ -7,12 +7,12 @@ size_t get_data_count(void)
 {
     size_t count;
 
-    printf("Nombre de jeux de donnees (3-10) : ");
+    printf("Nombre de jeux de donnees (3-20) : ");
 
     if (scanf("%zu", &count) != 1)
         return 0;
 
-    if (count < 3 || count > 10)
+    if (count < 3 || count > 20)
         return 0;
 
     return count;
@@ -244,10 +244,3 @@ void configure_program(size_t *data_count,
 
 }
 
-/*--------------------------------------------------------------------------*/
-
-void display_array(const int *array, size_t size)
-{
-    for(size_t i = 0; i < size; i++)
-        printf("Array[%d]: %d\n", i+1, array[i]);
-}

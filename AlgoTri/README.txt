@@ -133,11 +133,6 @@ Comparer les temps observes, examiner l'evolution selon la taille des
 donnees et discuter les resultats a la lumiere de la complexite theorique
 et des avantages et inconvenients de chaque algorithme.
 
-
-12. AUTEURS
----------------------------
-Zamoj Julius
-
 ============================================================
 Fin du README
 ============================================================

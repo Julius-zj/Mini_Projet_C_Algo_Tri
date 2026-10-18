@@ -10,9 +10,9 @@
 int main(void)
 {
     size_t data_count;
-    size_t data_sizes[10];
-    int data_mins[10];
-    int data_maxs[10];
+    size_t data_sizes[20];
+    int data_mins[20];
+    int data_maxs[20];
 
     size_t algorithm_count;
     size_t selected[5];
