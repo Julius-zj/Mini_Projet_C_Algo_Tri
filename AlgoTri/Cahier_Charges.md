@@ -22,10 +22,10 @@ Les résultats expérimentaux seront enregistrés dans un fichier exploitable pa
 
 Le projet permettra de mettre en relation :
 
-* le fonctionnement des algorithmes ;
-* leur complexité théorique ;
-* leurs performances expérimentales ;
-* leurs avantages et leurs inconvénients.
+- le fonctionnement des algorithmes ;
+- leur complexité théorique ;
+- leurs performances expérimentales ;
+- leurs avantages et leurs inconvénients.
 
 ---
 
@@ -79,56 +79,57 @@ La visualisation des résultats est réalisée avec **GNUPlot**.
 
 Le fonctionnement du programme est organisé selon le flux suivant :
 
-
+```text
                  CONFIGURATION
-                      │
-                      ▼
+                      |
+                      v
           Nombre de jeux de données
-                      │
-                      ▼
+                      |
+                      v
        Taille + plage de chaque dataset
-                      │
-                      ▼
+                      |
+                      v
         Nombre d'algorithmes à tester
-                      │
-                      ▼
+                      |
+                      v
         Sélection des algorithmes
-                      │
-                      ▼
-             GÉNÉRATION DES DONNÉES
-                      │
-                      ▼
-             Tableau initial
-                      │
-          ┌───────────┴───────────┐
-          │                       │
-          ▼                       ▼
-    Algorithme 1            Algorithme N
-          │                       │
-          ▼                       ▼
-      Copie du tableau       Copie du tableau
-          │                       │
-          ▼                       ▼
-        Tri + mesure          Tri + mesure
-          │                       │
-          └───────────┬───────────┘
-                      ▼
+                      |
+                      v
+           GÉNÉRATION DES DONNÉES
+                      |
+                      v
+               Tableau initial
+                      |
+          +-----------+-----------+
+          |                       |
+          v                       v
+     Algorithme 1            Algorithme N
+          |                       |
+          v                       v
+    Copie du tableau        Copie du tableau
+          |                       |
+          v                       v
+       Tri + mesure          Tri + mesure
+          |                       |
+          +-----------+-----------+
+                      |
+                      v
               ENREGISTREMENT
-                DES RÉSULTATS
-                      │
-                      ▼
+               DES RÉSULTATS
+                      |
+                      v
           Génération automatique
-               de plot.gp
-                      │
-                      ▼
-                  GNUPlot
-                      │
-                      ▼
-                 GRAPHIQUE
-                      │
-                      ▼
-                  ANALYSE
-
+                 de plot.gp
+                      |
+                      v
+                   GNUPlot
+                      |
+                      v
+                  GRAPHIQUE
+                      |
+                      v
+                   ANALYSE
+```
 
 Pour un même jeu de données, chaque algorithme reçoit une **copie indépendante du même tableau initial**.
 
@@ -146,13 +147,13 @@ L'utilisateur indique le nombre de jeux de données à générer.
 
 Pour chaque jeu de données, le programme demande :
 
-* la taille du tableau ;
-* la valeur minimale ;
-* la valeur maximale.
+- la taille du tableau ;
+- la valeur minimale ;
+- la valeur maximale.
 
 Exemple :
 
-
+```text
 Nombre de jeux de donnees : 3
 
 Dataset 1
@@ -166,7 +167,7 @@ Dataset 2
 Dataset 3
   Taille : 10000
   Plage  : [0, 50000]
-
+```
 
 Les valeurs saisies doivent être validées avant de poursuivre.
 
@@ -180,13 +181,13 @@ Le nombre maximal d'algorithmes disponibles est fixé à **5**.
 
 Les algorithmes sont identifiés par un numéro :
 
-
+```text
 1 - Bubble Sort
 2 - Selection Sort
 3 - Insertion Sort
 4 - Quick Sort
 5 - Merge Sort
-
+```
 
 Si l'utilisateur choisit moins de cinq algorithmes, il sélectionne individuellement les méthodes à utiliser.
 
@@ -196,7 +197,7 @@ Si l'utilisateur sélectionne les cinq algorithmes, la sélection individuelle n
 
 Exemple :
 
-
+```text
 Nombre d'algorithmes : 3
 
 Algorithmes disponibles :
@@ -210,7 +211,7 @@ Choix :
 1
 4
 5
-
+```
 
 Les algorithmes sélectionnés sont ensuite utilisés pour tous les jeux de données.
 
@@ -222,9 +223,9 @@ Le programme doit générer automatiquement les tableaux d'entiers.
 
 Pour chaque jeu de données, l'utilisateur définit :
 
-* la taille du tableau ;
-* la valeur minimale ;
-* la valeur maximale.
+- la taille du tableau ;
+- la valeur minimale ;
+- la valeur maximale.
 
 Les valeurs sont générées aléatoirement dans l'intervalle défini.
 
@@ -240,19 +241,20 @@ Pour garantir une comparaison équitable, les algorithmes sélectionnés doivent
 
 Le fonctionnement est le suivant :
 
+```text
                   Tableau initial
-                        │
-          ┌─────────────┼─────────────┐
-          │             │             │
-          ▼             ▼             ▼
+                        |
+          +-------------+-------------+
+          |             |             |
+          v             v             v
        Copie A       Copie B       Copie C
-          │             │             │
-          ▼             ▼             ▼
-       Bubble         Quick         Merge
-          │             │             │
-          ▼             ▼             ▼
-       Mesure         Mesure        Mesure
-
+          |             |             |
+          v             v             v
+        Bubble        Quick         Merge
+          |             |             |
+          v             v             v
+        Mesure        Mesure        Mesure
+```
 
 Le tableau initial n'est pas modifié directement.
 
@@ -277,12 +279,12 @@ Le tri à bulles compare les éléments voisins et les échange lorsqu'ils sont 
 
 L'étude devra présenter :
 
-* son principe ;
-* son implémentation ;
-* sa complexité ;
-* ses avantages ;
-* ses inconvénients ;
-* ses performances expérimentales.
+- son principe ;
+- son implémentation ;
+- sa complexité ;
+- ses avantages ;
+- ses inconvénients ;
+- ses performances expérimentales.
 
 ## 9.2. Selection Sort
 
@@ -308,14 +310,15 @@ Le programme doit mesurer le temps nécessaire à chaque algorithme pour trier u
 
 La mesure est effectuée avec la fonction standard C :
 
+```c
 clock()
-
+```
 
 Le résultat est converti en secondes :
 
-
-temps = (end - start) / CLOCKS_PER_SEC
-
+```c
+temps = (double)(end - start) / CLOCKS_PER_SEC;
+```
 
 Les résultats sont enregistrés avec une précision suffisante pour permettre leur exploitation graphique.
 
@@ -323,18 +326,24 @@ Les résultats sont enregistrés avec une précision suffisante pour permettre l
 
 Pour chaque algorithme :
 
+```text
 Copie du tableau
-      ↓
+      |
+      v
 Début de la mesure
-      ↓
+      |
+      v
 Exécution du tri
-      ↓
+      |
+      v
 Fin de la mesure
-      ↓
+      |
+      v
 Calcul du temps
-      ↓
+      |
+      v
 Libération de la copie
-
+```
 
 ## 10.2. Taille des données
 
@@ -342,13 +351,13 @@ L'étude doit privilégier des tailles suffisamment importantes pour rendre les 
 
 Exemples :
 
-
+```text
 1 000
 5 000
 10 000
 50 000
 100 000
-
+```
 
 Des tailles supérieures peuvent également être utilisées lorsque le temps d'exécution reste raisonnable.
 
@@ -360,28 +369,29 @@ Les algorithmes de complexité quadratique peuvent devenir très coûteux lorsqu
 
 Les résultats sont enregistrés dans :
 
-
+```text
 results/results.dat
-
+```
 
 Le fichier contient une ligne d'en-tête indiquant les algorithmes sélectionnés.
 
 Exemple avec cinq algorithmes :
 
-t
+```text
 # size Bubble Selection Insertion Quick Merge
 1000  ...
 5000  ...
 10000 ...
-
+```
 
 Exemple avec seulement trois algorithmes :
 
+```text
 # size Bubble Quick Merge
 1000  ...
 5000  ...
 10000 ...
-
+```
 
 Les colonnes sont donc générées dynamiquement en fonction de la sélection de l'utilisateur.
 
@@ -393,9 +403,9 @@ Chaque ligne correspond à un jeu de données.
 
 Le programme doit générer automatiquement :
 
-
+```text
 gnuplot/plot.gp
-
+```
 
 après la génération du fichier de résultats.
 
@@ -403,23 +413,23 @@ Le script doit être construit en fonction des algorithmes sélectionnés.
 
 Ainsi, si l'utilisateur sélectionne :
 
-
-Bubble
-Quick
-Merge
-
+- Bubble ;
+- Quick ;
+- Merge ;
 
 le script GNUPlot ne doit afficher que ces trois courbes.
 
 Le programme doit donc assurer la correspondance suivante :
 
-
+```text
 Algorithme sélectionné
-        ↓
+        |
+        v
 Colonne correspondante dans results.dat
-        ↓
+        |
+        v
 Courbe correspondante dans GNUPlot
-
+```
 
 ---
 
@@ -429,27 +439,27 @@ GNUPlot doit produire un graphique permettant de comparer les temps d'exécution
 
 Le graphique doit contenir :
 
-* axe X : taille des données ;
-* axe Y : temps d'exécution en secondes ;
-* une courbe par algorithme sélectionné ;
-* une légende identifiant chaque algorithme ;
-* une grille facilitant la lecture.
+- axe X : taille des données ;
+- axe Y : temps d'exécution en secondes ;
+- une courbe par algorithme sélectionné ;
+- une légende identifiant chaque algorithme ;
+- une grille facilitant la lecture.
 
 Exemple conceptuel :
 
-
+```text
 Temps
-  │
-  │                         Bubble
-  │                       /
-  │                    /
-  │          Selection /
-  │         /         /
-  │    Quick ────────
-  │
-  └──────────────────────────── Taille
+  |
+  |                         Bubble
+  |                       /
+  |                    /
+  |          Selection /
+  |        /          /
+  |   Quick ----------
+  |
+  +-------------------------------- Taille
        1000   5000   10000
-
+```
 
 Le graphique doit être généré automatiquement à partir des résultats produits par le programme.
 
@@ -461,7 +471,7 @@ Le projet doit être organisé de manière modulaire.
 
 Structure actuelle :
 
-
+```text
 AlgoTri/
 │
 ├── include/
@@ -490,40 +500,43 @@ AlgoTri/
 ├── CMakeLists.txt
 │
 └── README.md
+```
 
-
-## Responsabilités principales
+## 14.1. Responsabilités principales
 
 ### `main.c`
 
 Orchestre l'exécution générale :
 
-
+```text
 Initialisation
-    ↓
+    |
+    v
 Configuration
-    ↓
+    |
+    v
 Benchmark
-    ↓
+    |
+    v
 Génération du graphique
-
+```
 
 ### `display.c`
 
 Gère les interactions avec l'utilisateur :
 
-* affichage ;
-* saisie ;
-* validation ;
-* configuration.
+- affichage ;
+- saisie ;
+- validation ;
+- configuration.
 
 ### `data.c`
 
 Gère les données :
 
-* génération des tableaux ;
-* copie des tableaux ;
-* gestion de la mémoire associée.
+- génération des tableaux ;
+- copie des tableaux ;
+- gestion de la mémoire associée.
 
 ### Fichiers `*_sort.c`
 
@@ -533,11 +546,11 @@ Chaque fichier contient l'implémentation d'un algorithme de tri.
 
 Gère :
 
-* l'exécution des algorithmes ;
-* la mesure des temps ;
-* l'enregistrement des résultats ;
-* la génération automatique du script GNUPlot ;
-* le traitement des différents jeux de données.
+- l'exécution des algorithmes ;
+- la mesure des temps ;
+- l'enregistrement des résultats ;
+- la génération automatique du script GNUPlot ;
+- le traitement des différents jeux de données.
 
 ### `plot.gp`
 
@@ -555,10 +568,10 @@ Une saisie invalide ne doit pas provoquer l'arrêt immédiat du programme.
 
 Le programme doit notamment gérer :
 
-* les caractères inattendus ;
-* les valeurs hors limites ;
-* les sélections d'algorithmes invalides ;
-* les doublons dans la sélection des algorithmes.
+- les caractères inattendus ;
+- les valeurs hors limites ;
+- les sélections d'algorithmes invalides ;
+- les doublons dans la sélection des algorithmes.
 
 L'utilisateur doit pouvoir effectuer une nouvelle saisie.
 
@@ -568,13 +581,15 @@ Les allocations dynamiques doivent être vérifiées.
 
 En cas d'échec :
 
-
+```text
 malloc() échoue
-      ↓
-message d'erreur
-      ↓
-arrêt propre de l'opération concernée
-
+      |
+      v
+Message d'erreur
+      |
+      v
+Arrêt propre de l'opération concernée
+```
 
 ## 15.3. Fichiers
 
@@ -590,13 +605,15 @@ Les tableaux utilisés pour les données sont alloués dynamiquement.
 
 Pour chaque allocation :
 
-
+```text
 malloc()
-   ↓
-utilisation
-   ↓
+   |
+   v
+Utilisation
+   |
+   v
 free()
-
+```
 
 Les copies temporaires créées pour chaque algorithme doivent être libérées immédiatement après leur utilisation.
 
@@ -610,9 +627,9 @@ Le projet est développé en **langage C standard C11**.
 
 La compilation doit être effectuée avec des avertissements stricts :
 
-
+```text
 -Wall -Wextra -Werror
-
+```
 
 Le projet utilise **CMake** pour gérer la compilation.
 
@@ -632,8 +649,8 @@ L'analyse finale devra comparer :
 
 Une attention particulière devra être portée à la différence de comportement entre :
 
-* les algorithmes en `O(n²)` ;
-* les algorithmes en `O(n log n)` en moyenne.
+- les algorithmes en `O(n²)` ;
+- les algorithmes en `O(n log n)` en moyenne.
 
 Les résultats expérimentaux ne devront pas être interprétés comme des valeurs universelles : ils dépendent notamment de l'implémentation, des données utilisées et de l'environnement d'exécution.
 
@@ -660,43 +677,43 @@ Les résultats expérimentaux ne devront pas être interprétés comme des valeu
 
 # 20. Critères de réussite
 
-Le projet sera considéré comme fonctionnel lorsque les conditions suivantes seront respectées :
+Le projet sera considéré comme fonctionnel lorsque les conditions suivantes seront respectées.
 
-### Configuration
+## Configuration
 
-* [ ] Le nombre de jeux de données peut être configuré.
-* [ ] La taille de chaque jeu de données peut être configurée.
-* [ ] La plage de valeurs peut être configurée.
-* [ ] Le nombre d'algorithmes peut être choisi.
-* [ ] Les algorithmes peuvent être sélectionnés sans doublon.
-* [ ] Une saisie invalide peut être corrigée sans arrêter le programme.
+- [ ] Le nombre de jeux de données peut être configuré.
+- [ ] La taille de chaque jeu de données peut être configurée.
+- [ ] La plage de valeurs peut être configurée.
+- [ ] Le nombre d'algorithmes peut être choisi.
+- [ ] Les algorithmes peuvent être sélectionnés sans doublon.
+- [ ] Une saisie invalide peut être corrigée sans arrêter le programme.
 
-### Données
+## Données
 
-* [ ] Les tableaux sont générés dynamiquement.
-* [ ] Les algorithmes utilisent les mêmes données initiales.
-* [ ] Les copies temporaires sont correctement libérées.
+- [ ] Les tableaux sont générés dynamiquement.
+- [ ] Les algorithmes utilisent les mêmes données initiales.
+- [ ] Les copies temporaires sont correctement libérées.
 
-### Benchmark
+## Benchmark
 
-* [ ] Chaque algorithme sélectionné est exécuté.
-* [ ] Le temps d'exécution est mesuré.
-* [ ] Les résultats sont correctement associés aux algorithmes.
-* [ ] Les résultats sont enregistrés pour chaque taille.
+- [ ] Chaque algorithme sélectionné est exécuté.
+- [ ] Le temps d'exécution est mesuré.
+- [ ] Les résultats sont correctement associés aux algorithmes.
+- [ ] Les résultats sont enregistrés pour chaque taille.
 
-### GNUPlot
+## GNUPlot
 
-* [ ] `results.dat` est correctement généré.
-* [ ] `plot.gp` est généré automatiquement.
-* [ ] Seuls les algorithmes sélectionnés apparaissent dans le graphique.
-* [ ] Les courbes correspondent aux bonnes colonnes.
-* [ ] Le graphique est généré automatiquement.
+- [ ] `results.dat` est correctement généré.
+- [ ] `plot.gp` est généré automatiquement.
+- [ ] Seuls les algorithmes sélectionnés apparaissent dans le graphique.
+- [ ] Les courbes correspondent aux bonnes colonnes.
+- [ ] Le graphique est généré automatiquement.
 
-### Analyse
+## Analyse
 
-* [ ] Les performances sont comparées.
-* [ ] Les résultats expérimentaux sont confrontés à la théorie.
-* [ ] Les avantages et inconvénients des algorithmes sont identifiés.
+- [ ] Les performances sont comparées.
+- [ ] Les résultats expérimentaux sont confrontés à la théorie.
+- [ ] Les avantages et inconvénients des algorithmes sont identifiés.
 
 ---
 
@@ -704,59 +721,62 @@ Le projet sera considéré comme fonctionnel lorsque les conditions suivantes se
 
 Le fonctionnement complet peut être résumé ainsi :
 
-
+```text
                   PROGRAMME C
-                       │
-                       ▼
-              Configuration utilisateur
-                       │
-             ┌─────────┴─────────┐
-             ▼                   ▼
+                       |
+                       v
+             Configuration utilisateur
+                       |
+             +---------+---------+
+             |                   |
+             v                   v
        Jeux de données      Algorithmes
-             │                   │
-             └─────────┬─────────┘
-                       ▼
+             |                   |
+             +---------+---------+
+                       |
+                       v
               Génération aléatoire
-                       │
-                       ▼
+                       |
+                       v
                  Tableau initial
-                       │
-                       ▼
-              Pour chaque algorithme
-                       │
-                       ▼
+                       |
+                       v
+             Pour chaque algorithme
+                       |
+                       v
                 Copie du tableau
-                       │
-                       ▼
+                       |
+                       v
                  Exécution du tri
-                       │
-                       ▼
-                Mesure du temps
-                       │
-                       ▼
-               Libération de copie
-                       │
-                       ▼
-                Résultats en mémoire
-                       │
-                       ▼
+                       |
+                       v
+                 Mesure du temps
+                       |
+                       v
+                Libération de copie
+                       |
+                       v
+               Résultats en mémoire
+                       |
+                       v
               results/results.dat
-                       │
-                       ▼
+                       |
+                       v
              Génération automatique
-                  de plot.gp
-                       │
-                       ▼
+                   de plot.gp
+                       |
+                       v
                     GNUPlot
-                       │
-                       ▼
-                  Graphique
-                       │
-                       ▼
+                       |
+                       v
+                   Graphique
+                       |
+                       v
                     Analyse
-                       │
-                       ▼
+                       |
+                       v
                    Conclusion
+```
 
 ---
 
@@ -764,41 +784,15 @@ Le fonctionnement complet peut être résumé ainsi :
 
 Les choix suivants sont volontairement retenus dans la version actuelle :
 
-* les données sont des entiers ;
-* les tableaux sont dynamiques ;
-* cinq algorithmes sont disponibles ;
-* l'utilisateur peut sélectionner un sous-ensemble des cinq algorithmes ;
-* les algorithmes sélectionnés utilisent les mêmes données initiales ;
-* une copie est créée pour chaque exécution ;
-* les mesures sont réalisées avec `clock()` ;
-* les résultats sont enregistrés en secondes ;
-* les tailles étudiées sont principalement des tailles suffisamment importantes pour permettre une comparaison expérimentale ;
-* la vérification du tableau trié n'est pas effectuée pendant le benchmark afin de ne pas ajouter une opération supplémentaire à la mesure ;
-* la génération du graphique est automatisée ;
-* le script GNUPlot est adapté automatiquement aux algorithmes sélectionnés.
-
-La vérification de la correction des algorithmes peut être réalisée séparément lors de la phase de développement et de validation.
-
-En ".docx" pour la présentation finale du projet
-
-main()
- │
- ├── srand()
- │
- ├── configuration
- │     ├── datasets
- │     └── algorithmes sélectionnés
- │
- └── process_all_datasets()
-       │
-       ├── ouvre results.dat
-       ├── écrit le header
-       │
-       └── pour chaque dataset
-             │
-             ├── génère le tableau
-             ├── copie le tableau
-             ├── lance les algorithmes sélectionnés
-             ├── mesure les temps
-             ├── sauvegarde les résultats
-             └── libère la mémoire
+- les données sont des entiers ;
+- les tableaux sont dynamiques ;
+- cinq algorithmes sont disponibles ;
+- l'utilisateur peut sélectionner un sous-ensemble des cinq algorithmes ;
+- les algorithmes sélectionnés utilisent les mêmes données initiales ;
+- une copie est créée pour chaque exécution ;
+- les mesures sont réalisées avec `clock()` ;
+- les résultats sont enregistrés en secondes ;
+- les tailles étudiées sont principalement des tailles suffisamment importantes pour permettre une comparaison expérimentale ;
+- la vérification du tableau trié n'est pas effectuée pendant le benchmark afin de ne pas ajouter une opération supplémentaire à la mesure ;
+- la génération du graphique est automatisée ;
+- le script GNUPlot est adapté automatiquement aux algorithmes
